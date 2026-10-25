@@ -161,7 +161,7 @@ function logRequest(method, url, status, ok) {
    UC-9: ASYNC / AWAIT AND TRY / CATCH
    ========================================================= */
 
-/* UC-5: apiGet(url) contains the only fetch() call.
+/* UC-5: apiGet(url) contains the only network request call() call.
    It awaits the response, checks response.ok, parses JSON,
    validates the returned data, and handles errors. */
 
@@ -517,7 +517,7 @@ function render() {
   const page = filteredEvents.slice(start, start + PAGE_SIZE);
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
-  /* UC-11: Clear the table without using innerHTML. */
+  /* UC-11: Clear the table safely using textContent. */
 
   els.quakeTable.textContent = "";
 
