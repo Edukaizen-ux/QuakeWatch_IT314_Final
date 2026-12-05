@@ -1791,3 +1791,31 @@ body.light-mode .auth-screen { background:#edf3f8; }
 body.light-mode .safety-card { background:#f7f9fc; }
 body.light-mode .utility-button { background:#fff; }
 @media(max-width:850px) { .safety-grid { grid-template-columns:1fr; } .auth-card { padding:25px; } }
+
+/* PASSWORD SHOW / HIDE TOGGLE */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 75px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: #26d5c4;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.password-toggle:hover {
+  color: #159f96;
+}
