@@ -14,8 +14,27 @@
 
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script type="module" src="firebase-auth.js"></script>
 </head>
-<body>
+<body class="auth-required">
+  <!-- FEATURES 1 & 2: FIREBASE LOGIN / REGISTER -->
+  <section id="authScreen" class="auth-screen" aria-label="Account access">
+    <div class="auth-card">
+      <div class="auth-brand">QUAKE<span>WATCH</span></div>
+      <h1 id="authHeading">Welcome back</h1>
+      <p id="authDescription">Sign in to access the earthquake monitoring dashboard.</p>
+      <form id="authForm">
+        <label for="authEmail">Email address</label>
+        <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters">
+        <button id="authSubmit" class="primary-button auth-submit" type="submit">Sign in</button>
+      </form>
+      <p id="authError" class="auth-error" role="alert"></p>
+      <p class="auth-switch"><span id="authSwitchText">New to QuakeWatch?</span> <button id="authSwitch" type="button">Create account</button></p>
+      <small>Authentication is handled by Firebase. Do not share your password.</small>
+    </div>
+  </section>
   <div class="app-shell">
 
     <!-- SIDEBAR -->
@@ -52,6 +71,10 @@
         <a href="#activity" class="nav-item">
           <span class="nav-icon">↻</span>
           <span>Activity Log</span>
+        </a>
+        <a href="#safety" class="nav-item">
+          <span class="nav-icon">＋</span>
+          <span>Earthquake Safety</span>
         </a>
       </div>
 
@@ -105,6 +128,8 @@
             <span class="updated-caption">LAST UPDATED</span>
             <strong id="lastUpdated">Waiting for data...</strong>
           </div>
+          <button class="utility-button" id="themeToggle" type="button" aria-label="Toggle dark mode">☀ Light mode</button>
+          <button class="utility-button" id="logoutBtn" type="button">Sign out</button>
         </div>
       </header>
 
@@ -364,6 +389,24 @@
           </div>
         </section>
       </div>
+
+      <!-- FEATURE 5: EARTHQUAKE SAFETY TIPS -->
+      <section class="panel safety-panel" id="safety">
+        <div class="panel-heading">
+          <div>
+            <div class="panel-kicker">PREPAREDNESS GUIDE</div>
+            <h2>Earthquake Safety Tips</h2>
+            <p>General preparedness guidance. Follow local authorities and emergency services.</p>
+          </div>
+          <span class="panel-tag">SAFETY</span>
+        </div>
+        <div class="safety-grid">
+          <article class="safety-card"><h3>Before an Earthquake</h3><ul><li>Prepare an emergency kit with water, food, flashlight, batteries, and first-aid supplies.</li><li>Secure heavy furniture and identify safe places in each room.</li><li>Plan how your household will communicate and meet.</li></ul></article>
+          <article class="safety-card"><h3>During an Earthquake</h3><ul><li>Drop, Cover, and Hold On.</li><li>Stay indoors until shaking stops; keep away from windows and falling objects.</li><li>If outdoors, move to an open area away from buildings, trees, and power lines.</li></ul></article>
+          <article class="safety-card"><h3>After an Earthquake</h3><ul><li>Expect aftershocks and be ready to Drop, Cover, and Hold On again.</li><li>Check for hazards and injuries; avoid damaged buildings.</li><li>Use official local advisories and evacuation instructions.</li></ul></article>
+        </div>
+        <p class="safety-note">QuakeWatch is an information dashboard, not an official warning system. It cannot predict earthquakes or replace government alerts.</p>
+      </section>
 
       <!-- REQUEST INSPECTOR -->
       <section class="panel inspector-panel">

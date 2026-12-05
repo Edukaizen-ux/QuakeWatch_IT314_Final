@@ -843,3 +843,75 @@ try {
 
 render();
 loadFeed();
+
+
+/* =========================================================
+   ADDED FEATURE 3: DARK MODE
+   ========================================================= */
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(mode) {
+  document.body.classList.toggle("light-mode", mode === "light");
+  if (themeToggle) themeToggle.textContent = mode === "light" ? "☾ Dark mode" : "☀ Light mode";
+}
+const savedTheme = localStorage.getItem("quakewatch-theme") || "dark";
+applyTheme(savedTheme);
+themeToggle?.addEventListener("click", () => {
+  const next = document.body.classList.contains("light-mode") ? "dark" : "light";
+  localStorage.setItem("quakewatch-theme", next);
+  applyTheme(next);
+});
+
+/* =========================================================
+   ADDED FEATURE 4: SIGNIFICANT EARTHQUAKE NOTIFICATIONS
+   Browser notifications require user permission. This dashboard
+   is informational and is not an official emergency alert service.
+   ========================================================= */
+let notificationBaselineReady = false;
+let knownNotificationIds = new Set();
+const NOTIFY_MAGNITUDE = 5.0;
+
+async function enableEarthquakeNotifications() {
+  if (!("Notification" in window)) {
+    showMessage("This browser does not support desktop notifications.");
+    return;
+  }
+  const permission = await Notification.requestPermission();
+  showMessage(permission === "granted"
+    ? "Earthquake notifications enabled for significant new events (M5.0+)."
+    : "Notifications were not enabled. You can change this in browser site settings.");
+}
+
+function checkForSignificantEarthquakes(events) {
+  const significant = events.filter(event => event.magnitude != null && event.magnitude >= NOTIFY_MAGNITUDE);
+  if (!notificationBaselineReady) {
+    knownNotificationIds = new Set(significant.map(event => event.id));
+    notificationBaselineReady = true;
+    return;
+  }
+  for (const event of significant) {
+    if (knownNotificationIds.has(event.id)) continue;
+    knownNotificationIds.add(event.id);
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification(`QuakeWatch: M${event.magnitude.toFixed(1)} earthquake`, {
+        body: `${event.place || "Location unavailable"}. Check official local advisories for guidance.`,
+        tag: `quake-${event.id}`
+      });
+    }
+  }
+}
+
+// Add a user-controlled notification permission button to the top bar.
+const notifyButton = document.createElement("button");
+notifyButton.type = "button";
+notifyButton.className = "utility-button";
+notifyButton.textContent = "Enable alerts";
+notifyButton.title = "Allow browser notifications for newly detected M5.0+ events";
+notifyButton.addEventListener("click", enableEarthquakeNotifications);
+document.querySelector(".topbar-right")?.appendChild(notifyButton);
+
+// Hook into the existing successful USGS feed update without changing its logic.
+const originalRenderChanges = renderChanges;
+renderChanges = function(changes) {
+  originalRenderChanges(changes);
+  checkForSignificantEarthquakes(snapshot);
+};
