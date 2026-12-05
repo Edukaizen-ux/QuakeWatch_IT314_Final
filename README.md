@@ -11,6 +11,8 @@ Open `index.html` in a modern browser. Internet access is required for the USGS 
 - style.css
 - app.js
 - firebase-auth.js
+,
+
 
 
 
